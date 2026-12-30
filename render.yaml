@@ -1,0 +1,27 @@
+databases:
+  - name: velkora-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    databaseName: velkora
+    user: velkora_owner
+    ipAllowList: []
+
+services:
+  - type: web
+    name: velkora-servicerail
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: SERVICERAIL_APP_KEY
+        generateValue: true
+      - key: SERVICERAIL_PGHOST
+        fromDatabase: { name: velkora-db, property: host }
+      - key: SERVICERAIL_PGPORT
+        fromDatabase: { name: velkora-db, property: port }
+      - key: SERVICERAIL_PGUSER
+        fromDatabase: { name: velkora-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: velkora-db, property: password }
