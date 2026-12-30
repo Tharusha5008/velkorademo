@@ -25,3 +25,28 @@ services:
         fromDatabase: { name: velkora-db, property: user }
       - key: DB_PASSWORD
         fromDatabase: { name: velkora-db, property: password }
+      - key: VELKORA_CENTRAL_APP_KEY
+        fromService: { type: web, name: velkora-central, envVarKey: VELKORA_CENTRAL_APP_KEY }
+
+  - type: web
+    name: velkora-central
+    runtime: docker
+    dockerfilePath: ./central.Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: VELKORA_CENTRAL_APP_KEY
+        generateValue: true
+      - key: CENTRAL_OWNER_NAME
+        sync: false
+      - key: CENTRAL_OWNER_EMAIL
+        sync: false
+      - key: VELKORA_CENTRAL_PGHOST
+        fromDatabase: { name: velkora-db, property: host }
+      - key: VELKORA_CENTRAL_PGPORT
+        fromDatabase: { name: velkora-db, property: port }
+      - key: VELKORA_CENTRAL_PGUSER
+        fromDatabase: { name: velkora-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: velkora-db, property: password }
